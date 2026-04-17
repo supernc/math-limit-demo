@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { ReactElement } from 'react';
 import { BookOpen, TrendingUp, Target, Zap } from 'lucide-react';
 import { BlockMath, InlineMath } from 'react-katex';
 import { Card } from './ui';
@@ -22,7 +23,7 @@ export function InsightPanel() {
     const absErr = Math.abs(yC - yL);
     const relErr = yL > 0 ? absErr / yL : 0;
 
-    const list: { icon: JSX.Element; title: string; desc: React.ReactNode; tone: 'accent' | 'limit' | 'ok' | 'muted' }[] = [];
+    const list: { icon: ReactElement; title: string; desc: React.ReactNode; tone: 'accent' | 'limit' | 'ok' | 'muted' }[] = [];
 
     // 收敛程度
     if (relErr < 0.001) {
